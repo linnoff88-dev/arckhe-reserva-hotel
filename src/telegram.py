@@ -97,7 +97,7 @@ def webhook(chat, body):
             month = words[1] if len(words) > 1 else hoje().isoformat()[:7]
             _, result = dispatch(chat.s, chat.db, 'GET', '/api/ocupacao', {'mes': month}, {})
             pct = report(chat.s, chat.db, month)['indicadores']['ocupacao_pct']
-            lines = [f'Ocupação {month}: {pct:.1f}%'.replace('.', ',')]
+            lines = [f'Ocupaçêo {month}: {pct:.1f}%'.replace('.', ',')]
             lines.extend(f"{d['data'][-2:]}: {d['ocupadas']}/{result['unidades']}" for d in result['dias'])
             send('\n'.join(lines))
         elif not command.startswith('/'):

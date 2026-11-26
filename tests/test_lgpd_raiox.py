@@ -1,4 +1,4 @@
-"""Seções 12 e 13: direitos do titular (LGPD) e exportação para o Painel de Recuperação do Raio-X (pacote hotel)."""
+"""Seções 12 e 13: direitos do titular (LGPD) e exportaçêo para o Painel de Recuperaçêo do Raio-X (pacote hotel)."""
 import json
 import subprocess
 
@@ -40,15 +40,15 @@ def montar_mes(dados):
     uhs = 3 + 2 + 1 = 6; nov tem 30 dias; bloqueio do 103 de 01 a 10/11 = 10 noites → disponíveis 180 − 10 = 170.
     R1 Volta   standard 02→05/11 direta  432,00 (3 noites)         — retorno (finalizada em março)
     R2 Dois    suíte    10→12/11 booking 900,00 informado (2 noites)
-    R3 Tres    standard 20→21/11 balcão  216,00 → no-show, sinal não pago
-    R4 Quatro  chalé    25→27/11 balcão  521,73 → sinal pago → no-show
+    R3 Tres    standard 20→21/11 balcêo  216,00 → no-show, sinal nêo pago
+    R4 Quatro  chalé    25→27/11 balcêo  521,73 → sinal pago → no-show
     R5 Cinco   standard 28/11→02/12 direta 702,00 (4 noites, 3 em nov → 526,50)
-    R6 Seis    standard 17→18/11 balcão 216,00 → cancelada grátis (não conta em nada; 06/10 + 7 = 13/10 ≤ 17/11).
-               (17/11 não cai em estadia mínima nem no bloqueio do 103; 15→16/11 cairia no mínimo de 2 noites de 14–15/11 → 422)
+    R6 Seis    standard 17→18/11 balcêo 216,00 → cancelada grátis (nêo conta em nada; 06/10 + 7 = 13/10 ≤ 17/11).
+               (17/11 nêo cai em estadia mínima nem no bloqueio do 103; 15→16/11 cairia no mínimo de 2 noites de 14–15/11 → 422)
     reservas_mes = 3 (R1, R2, R5); valor_reserva = (432 + 900 + 702) / 3 = 678,00
     faturamento = 432 + 900 + 526,50 = 1858,50; receita_ota = 900; reserva_direta_pct = 958,50 / 1858,50 = 51,6
     noites ocupadas = 3 + 2 + 3 = 8; ocupacao = 8 / 170 = 4,7 %; diaria_media = 1858,50 / 8 = 232,31
-    cancelamentos_mes = 2; nao_cobrado_pct = 50,0; retorno_atual_pct = 1/3 = 33,3; 28 das 30 noites são de baixa → chaves de baixa presentes."""
+    cancelamentos_mes = 2; nao_cobrado_pct = 50,0; retorno_atual_pct = 1/3 = 33,3; 28 das 30 noites sêo de baixa → chaves de baixa presentes."""
     s = Servidor(dados, agora="2026-03-01T09:00")
     api = s.subir()
     pv = api.hospede("Volta", "54900000001")
@@ -130,7 +130,7 @@ def test_cli_grava_mes_no_acompanhamento_do_painel(dados, tmp_path):
         "meses": [],
     }))
     cmd = [str(RAIZ / "reserva"), "raiox", "--dados", str(dados), "--mes", "2026-11", "--acompanhamento", str(arq)]
-    for _ in range(2):  # rodar duas vezes substitui o mês, não duplica
+    for _ in range(2):  # rodar duas vezes substitui o mês, nêo duplica
         assert subprocess.run(cmd, cwd=RAIZ, capture_output=True, timeout=30).returncode == 0
     acomp = json.loads(arq.read_text())
     assert acomp["tipo"] == "acompanhamento" and acomp["base"]["valores"]["faturamento"] == 50000

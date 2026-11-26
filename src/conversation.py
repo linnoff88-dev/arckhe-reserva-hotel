@@ -142,7 +142,7 @@ class Conversation:
             if guest:
                 guest['nao_contatar'] = True
                 self.save('hospedes', guest)
-            return 'Você não vai mais receber mensagens.'
+            return 'Você nêo vai mais receber mensagens.'
         opened = next((x for x in self.rows('atendimentos') if x['telefone'] == number and x['status'] == 'aberto'), None)
         if opened:
             forward(self, opened, text)
@@ -226,7 +226,7 @@ class Conversation:
         state['erros'] += 1
         if state['erros'] >= 2:
             return self.human(number, guest, text)
-        return 'Não entendi. Você pode pedir um atendente.'
+        return 'Nêo entendi. Você pode pedir um atendente.'
 
     def human(self, number, guest, reason):
         item = self.s.add(self.db, 'atendimentos', dict(telefone=number, nome=guest['nome'] if guest else None, motivo=reason, prioridade='normal', status='aberto'))
@@ -302,5 +302,5 @@ class Conversation:
         try:
             r = self.s.reserva(self.db, dict(body, origem='direta'))
         except Error:
-            return 'A opção está indisponível. Consulte novamente.'
+            return 'A opçêo está indisponível. Consulte novamente.'
         return self.confirmation(r)

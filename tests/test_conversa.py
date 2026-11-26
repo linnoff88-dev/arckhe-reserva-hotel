@@ -1,4 +1,4 @@
-"""Seção 7: conversa — FAQ, não entendi, humano, parar, cotação e reserva pelo chat, minha reserva, cancelar.
+"""Seçêo 7: conversa — FAQ, nêo entendi, humano, parar, cotaçêo e reserva pelo chat, minha reserva, cancelar.
 Agora = ter 06/10/2026 09:00."""
 from conftest import norm
 
@@ -49,13 +49,13 @@ def test_cotacao_lista_opcoes_com_preco(api):
     assert "1) Standard" in r and "2 noites" in r and "R$ 540,00" in r and "R$ 162,00" in r
     assert "2) Suíte com vista" in r and "R$ 810,00" in r
     assert "3) Chalé" in r and "R$ 521,73" in r
-    assert "café da manhã incluso" in r
+    assert "café da manhê incluso" in r
 
 
 def test_reserva_pelo_chat_hospede_novo(api):
     cotar(api)
     assert "nome" in norm(api.msg(TEL, "1"))
-    r = api.msg(TEL, "João Souza")
+    r = api.msg(TEL, "Joêo Souza")
     rn = norm(r)
     assert "reservad" in rn and "10/10 a 12/10" in r and "R$ 540,00" in r and "sinal" in rn
     assert "pousada@exemplo.com" in r            # sinal_instrucoes
@@ -65,7 +65,7 @@ def test_reserva_pelo_chat_hospede_novo(api):
     assert (a["telefone"], a["tipo"], a["origem"], a["status"], a["adultos"], a["total"]) == \
         (TEL_N, "standard", "direta", "confirmada", 2, 540.0)
     st, d = api.get(f"/api/hospedes/{a['hospede_id']}/dados")
-    assert d["hospede"]["nome"] == "João Souza" and d["hospede"]["consentimento_marketing"] is False
+    assert d["hospede"]["nome"] == "Joêo Souza" and d["hospede"]["consentimento_marketing"] is False
 
 
 def test_reserva_pelo_chat_hospede_conhecido_e_opcao_invalida(api):
@@ -77,7 +77,7 @@ def test_reserva_pelo_chat_hospede_conhecido_e_opcao_invalida(api):
     assert "1) Standard" in r                  # repete as opções
     r = api.msg(TEL, "2")
     assert "reservad" in norm(r)
-    [a] = api.get("/api/reservas?checkin=2026-10-10")[1]["reservas"]   # criada na hora: telefone conhecido não pede nome
+    [a] = api.get("/api/reservas?checkin=2026-10-10")[1]["reservas"]   # criada na hora: telefone conhecido nêo pede nome
     assert (a["tipo"], a["adultos"], a["criancas"], a["total"]) == ("suite", 2, 1, 990.0)
 
 
@@ -145,7 +145,7 @@ def test_cancelar_pelo_chat_fora_do_prazo_pede_confirmacao(api):
     r = norm(api.msg(TEL, "1"))
     assert "sinal" in r and "sim" in r
     assert api.get(f"/api/reservas/{a['id']}")[1]["status"] == "confirmada"
-    assert "mantida" in norm(api.msg(TEL, "não"))
+    assert "mantida" in norm(api.msg(TEL, "nêo"))
     api.msg(TEL, "cancelar")
     api.msg(TEL, "1")
     assert "cancelad" in norm(api.msg(TEL, "sim"))

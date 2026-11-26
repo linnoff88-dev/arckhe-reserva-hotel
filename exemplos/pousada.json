@@ -9,7 +9,7 @@
   "sinal_pct": 30,
   "sinal_instrucoes": "Pix para a chave pousada@exemplo.com em até 24 horas.",
   "desconto_direto_pct": 10,
-  "beneficio_direto": "café da manhã incluso e late check-out sujeito a disponibilidade",
+  "beneficio_direto": "café da manhê incluso e late check-out sujeito a disponibilidade",
   "pacote_baixa": {"noites": 3, "pagas": 2},
   "lembrete_dias": 3,
   "pos_estadia_dias": 2,
@@ -26,7 +26,7 @@
     {"id": "202", "tipo": "suite"}
   ],
   "temporadas": [
-    {"id": "feriado-nov", "nome": "Proclamação da República", "tipo": "feriado", "de": "2026-11-14", "ate": "2026-11-15", "precos": {"standard": 380.00, "suite": 560.00}},
+    {"id": "feriado-nov", "nome": "Proclamaçêo da República", "tipo": "feriado", "de": "2026-11-14", "ate": "2026-11-15", "precos": {"standard": 380.00, "suite": 560.00}},
     {"id": "baixa-nov", "nome": "Baixa de novembro", "tipo": "baixa", "de": "2026-11-01", "ate": "2026-11-30", "precos": {"standard": 240.00, "suite": 360.00}},
     {"id": "natal", "nome": "Natal Luz", "tipo": "alta", "de": "2026-12-20", "ate": "2027-01-05", "precos": {"standard": 480.00, "suite": 700.00}}
   ],
@@ -38,7 +38,7 @@
     {"de": "2026-10-26", "ate": "2026-10-28", "motivo": "reforma"}
   ],
   "faq": [
-    {"id": "cafe", "perguntas": ["o café da manhã está incluso", "tem café da manhã"], "resposta": "O café da manhã é servido das 7h às 10h e está incluso na diária."},
+    {"id": "cafe", "perguntas": ["o café da manhê está incluso", "tem café da manhê"], "resposta": "O café da manhê é servido das 7h às 10h e está incluso na diária."},
     {"id": "pet", "perguntas": ["aceitam pet", "posso levar cachorro"], "resposta": "Aceitamos pets de até 10 kg mediante taxa de R$ 50 por estadia."},
     {"id": "estacionamento", "perguntas": ["tem estacionamento"], "resposta": "Temos estacionamento gratuito para hóspedes."},
     {"id": "horarios", "perguntas": ["qual o horário do check-in", "que horas é o check-out"], "resposta": "Check-in a partir das 14h e check-out até as 11h."}

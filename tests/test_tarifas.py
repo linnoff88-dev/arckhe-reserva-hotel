@@ -1,7 +1,7 @@
-"""Seção 4: cálculo do total por noite, temporadas, pessoa extra, pacote de baixa, desconto direto, sinal, arredondamento.
-Agora = 06/10/2026. Fixture: standard 300 (extra 80), suíte 450 (extra 100), chalé 289,85 (extra 60); ocupação base 2.
+"""Seçêo 4: cálculo do total por noite, temporadas, pessoa extra, pacote de baixa, desconto direto, sinal, arredondamento.
+Agora = 06/10/2026. Fixture: standard 300 (extra 80), suíte 450 (extra 100), chalé 289,85 (extra 60); ocupaçêo base 2.
 Temporadas na ordem: feriado 14–15/11 (standard 380, suíte 560), baixa 01–30/11 (240/360), Natal 20/12–05/01 (480/700).
-Pacote baixa 3 noites pagam 2; desconto direto 10 % (direta e balcão); sinal 30 % (canal próprio)."""
+Pacote baixa 3 noites pagam 2; desconto direto 10 % (direta e balcêo); sinal 30 % (canal próprio)."""
 
 
 def total(api, checkin, checkout, tipo="standard", adultos=2, criancas=0, origem=None):
@@ -17,7 +17,7 @@ def test_tarifa_base_desconto_e_sinal(api):
     assert o["detalhe"]["subtotal"] == 600.0 and o["detalhe"]["desconto_direto"] == 60.0
     assert [d["valor"] for d in o["detalhe"]["diarias"]] == [300.0, 300.0]
     assert [d["temporada"] for d in o["detalhe"]["diarias"]] == [None, None]
-    assert o["beneficio"] == "café da manhã incluso e late check-out sujeito a disponibilidade"
+    assert o["beneficio"] == "café da manhê incluso e late check-out sujeito a disponibilidade"
     assert o["detalhe"]["pacote_baixa"] == 0 and o["detalhe"]["pessoa_extra"] == 0
 
 
@@ -29,7 +29,7 @@ def test_origem_muda_desconto_e_sinal(api):
     hid = api.hospede()
     st, r = api.reserva(hid, "2026-10-10", "2026-10-12", origem="booking")
     assert st == 201 and (r["total"], r["sinal"], r["origem"]) == (600.0, 0, "booking")
-    st, r = api.reserva(hid, "2026-10-10", "2026-10-12")                                    # padrão [R] = balcão
+    st, r = api.reserva(hid, "2026-10-10", "2026-10-12")                                    # padrêo [R] = balcêo
     assert (r["total"], r["sinal"], r["origem"]) == (540.0, 162.0, "balcao")
 
 
@@ -70,11 +70,11 @@ def test_feriado_vence_baixa_pela_ordem_e_nao_entra_no_pacote(api):
 
 
 def test_temporada_sem_preco_para_o_tipo_usa_tarifa_base(api):
-    # chalé não tem preço na baixa: a temporada é ignorada para ele (seção 4, regra 1 → temporada null, sem pacote):
-    # 25→27/11 = 2 × 289,85 = 579,70; balcão −57,97 = 521,73; sinal 156,519 → 156,52
+    # chalé nêo tem preço na baixa: a temporada é ignorada para ele (seçêo 4, regra 1 → temporada null, sem pacote):
+    # 25→27/11 = 2 × 289,85 = 579,70; balcêo −57,97 = 521,73; sinal 156,519 → 156,52
     o = total(api, "2026-11-25", "2026-11-27", tipo="chale", origem="balcao")
     assert [d["temporada"] for d in o["detalhe"]["diarias"]] == [None, None]
-    # 3 noites: continua sem pacote (as noites não são "de baixa" para o chalé): 3 × 289,85 = 869,55 − 86,955 → 86,96 = 782,59
+    # 3 noites: continua sem pacote (as noites nêo sêo "de baixa" para o chalé): 3 × 289,85 = 869,55 − 86,955 → 86,96 = 782,59
     assert total(api, "2026-11-25", "2026-11-28", tipo="chale", origem="balcao")["detalhe"]["pacote_baixa"] == 0
     assert (o["detalhe"]["subtotal"], o["total"], o["sinal"]) == (579.7, 521.73, 156.52)
 

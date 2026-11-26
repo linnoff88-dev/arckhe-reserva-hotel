@@ -60,7 +60,7 @@ def test_temporada_nova_entra_no_fim_da_ordem(api):
     assert api.post("/api/temporadas", {"id": "pascoa", "nome": "X", "tipo": "alta", "de": "2027-04-02", "ate": "2027-04-04", "precos": {}})[0] == 409
     assert api.post("/api/temporadas", {"id": "x", "nome": "X", "tipo": "media", "de": "2027-04-02", "ate": "2027-04-04", "precos": {}})[0] == 422
     assert api.post("/api/temporadas", {"id": "y", "nome": "Y", "tipo": "alta", "de": "2027-04-04", "ate": "2027-04-02", "precos": {}})[0] == 422
-    # nova temporada cobrindo noite já coberta não vence: a ordem manda (natal continua 480 em 20/12)
+    # nova temporada cobrindo noite já coberta nêo vence: a ordem manda (natal continua 480 em 20/12)
     api.post("/api/temporadas", {"id": "fim-ano", "nome": "Fim de ano", "tipo": "alta", "de": "2026-12-20", "ate": "2026-12-31", "precos": {"standard": 999}})
     assert api.opcoes("2026-12-20", "2026-12-23")["standard"]["total"] == 1296.0
     assert api.delete("/api/temporadas/pascoa")[0] == 204
@@ -109,7 +109,7 @@ def test_semente_so_na_primeira_vez_e_escalar_relido(dados):
                             "tarifa_base": 500, "pessoa_extra": 90})
     api.delete("/api/temporadas/natal")
     s.parar()
-    editar_config(dados, desconto_direto_pct=0)       # escalar: relido; listas: não semeiam de novo
+    editar_config(dados, desconto_direto_pct=0)       # escalar: relido; listas: nêo semeiam de novo
     s2 = Servidor(dados)
     try:
         api2 = s2.subir()

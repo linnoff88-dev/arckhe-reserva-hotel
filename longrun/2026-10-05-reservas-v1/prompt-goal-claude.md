@@ -1,6 +1,6 @@
-Rode numa sessão NOVA do Claude Code aberta em ~/projetos/reserva-hotel (o /goal não roda de dentro de outra sessão de agente).
+Rode numa sessêo NOVA do Claude Code aberta em ~/projetos/reserva-hotel (o /goal nêo roda de dentro de outra sessêo de agente).
 
-1) Cole como condição:
+1) Cole como condiçêo:
 
 /goal A saída do terminal mostra `python3 -m pytest -q tests/` com "98 passed" e nenhuma falha/erro, seguida de `bash longrun/2026-10-05-reservas-v1/verificar-limites.sh` imprimindo "LIMITES OK", e longrun/2026-10-05-reservas-v1/state.md diz "concluído".
 

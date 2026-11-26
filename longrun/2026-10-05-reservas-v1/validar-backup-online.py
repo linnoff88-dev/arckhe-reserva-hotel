@@ -1,4 +1,4 @@
-"""Verificação local adicional de backup online, sem integração ou rede externa."""
+"""Verificaçêo local adicional de backup online, sem integraçêo ou rede externa."""
 import json
 import os
 from pathlib import Path
@@ -59,4 +59,4 @@ with tempfile.TemporaryDirectory(prefix='reserva-backup-') as work:
     cli('restaurar', '--dados', str(directory), '--entrada', str(work / 'backup.zip'))
     assert snapshot(directory) == before
     assert (directory / 'pousada.json').read_bytes() == config
-    print('BACKUP ONLINE OK: banco completo, conversa e configuração restaurados; escrita posterior removida')
+    print('BACKUP ONLINE OK: banco completo, conversa e configuraçêo restaurados; escrita posterior removida')

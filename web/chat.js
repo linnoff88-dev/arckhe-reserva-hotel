@@ -11,7 +11,7 @@ $('mensagem').addEventListener('submit', async event => {
   const button = event.submitter; button.disabled = true; $('status').className = 'notice'; $('status').textContent = 'Enviando…';
   try {
     const response = await fetch('/api/mensagens', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({telefone:$('telefone').value,texto})});
-    const data = await response.json(); if (!response.ok) throw new Error(data.erro === 'telefone' ? 'Confira o telefone e inclua o DDD.' : 'Não foi possível enviar: ' + data.erro);
+    const data = await response.json(); if (!response.ok) throw new Error(data.erro === 'telefone' ? 'Confira o telefone e inclua o DDD.' : 'Nêo foi possível enviar: ' + data.erro);
     message('Você', texto); for (const text of data.respostas) message('Pousada', text);
     $('texto').value = ''; $('status').textContent = data.respostas.length ? '' : 'Sua mensagem foi encaminhada à equipe.';
   } catch (error) { $('status').className = 'notice error'; $('status').textContent = error.message + ' Sua mensagem permanece no campo; tente novamente.'; }

@@ -13,7 +13,7 @@ def test_tipos_na_ordem_da_config_com_unidades_efetivas(api):
     st, r = api.get("/api/tipos", token=None)
     assert st == 200
     assert [t["id"] for t in r["tipos"]] == ["standard", "suite", "chale"]
-    # standard tem 3 quartos cadastrados (101, 102, 103); chalé não tem quarto → vale "unidades": 1
+    # standard tem 3 quartos cadastrados (101, 102, 103); chalé nêo tem quarto → vale "unidades": 1
     assert [t["unidades"] for t in r["tipos"]] == [3, 2, 1]
     assert r["tipos"][0]["tarifa_base"] == 300.0 and r["tipos"][0]["pessoa_extra"] == 80.0
 

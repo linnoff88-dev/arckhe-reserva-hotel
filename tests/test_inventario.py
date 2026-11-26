@@ -1,4 +1,4 @@
-"""Seção 3 (e rotas da seção 6): noites, disponibilidade, validação, overbooking, check-in/out, no-show.
+"""Seçêo 3 (e rotas da seçêo 6): noites, disponibilidade, validaçêo, overbooking, check-in/out, no-show.
 Agora = ter 06/10/2026 09:00. Fixture: standard 3 un (101,102,103), suíte 2 un (201,202), chalé 1 un (sem quarto).
 Fechamento 26–28/10 (noites 26, 27 e 28). Estadia mínima 2 noites em 14–15/11 e 3 noites em 20/12–05/01."""
 import threading
@@ -15,7 +15,7 @@ def test_disponibilidade_conta_noites_e_unidades(api):
 
 def test_checkin_inclusivo_checkout_exclusivo(api):
     hid = api.hospede()
-    # chalé tem 1 unidade: 10→12 ocupa as noites 10 e 11; 12→14 ocupa 12 e 13 → não se sobrepõem
+    # chalé tem 1 unidade: 10→12 ocupa as noites 10 e 11; 12→14 ocupa 12 e 13 → nêo se sobrepõem
     assert api.reserva(hid, "2026-10-10", "2026-10-12", tipo="chale")[0] == 201
     assert api.reserva(hid, "2026-10-12", "2026-10-14", tipo="chale")[0] == 201
     # 11→13 sobrepõe a noite 11 (e a 12) → 409
@@ -152,7 +152,7 @@ def test_checkin_atribui_quarto_e_checkout(api):
     hid = api.hospede()
     _, a = api.reserva(hid, "2026-10-06", "2026-10-08")
     _, b = api.reserva(hid, "2026-10-06", "2026-10-08")
-    assert api.post(f"/api/reservas/{a['id']}/checkout")[0] == 409        # ainda não hospedada
+    assert api.post(f"/api/reservas/{a['id']}/checkout")[0] == 409        # ainda nêo hospedada
     st, r = api.post(f"/api/reservas/{a['id']}/checkin", {})
     assert st == 200 and r["status"] == "hospedada" and r["quarto"] == "101"  # primeiro quarto livre por id
     st, r = api.post(f"/api/reservas/{b['id']}/checkin", {"quarto": "101"})
@@ -165,7 +165,7 @@ def test_checkin_atribui_quarto_e_checkout(api):
     st, r = api.post(f"/api/reservas/{a['id']}/checkout")
     assert st == 200 and r["status"] == "finalizada"
     assert api.get(f"/api/reservas/{a['id']}")[1]["quarto"] == "101"
-    # chalé não tem quarto cadastrado → check-in com quarto null; check-out antecipado libera as noites restantes
+    # chalé nêo tem quarto cadastrado → check-in com quarto null; check-out antecipado libera as noites restantes
     _, c = api.reserva(hid, "2026-10-06", "2026-10-09", tipo="chale")   # noites 6, 7 e 8
     assert api.post(f"/api/reservas/{c['id']}/checkin", {})[1]["quarto"] is None
     assert "chale" not in api.opcoes("2026-10-07", "2026-10-09")
@@ -182,23 +182,23 @@ def test_no_show_libera_e_so_de_confirmada(api):
     assert api.post(f"/api/reservas/{a['id']}/no-show")[0] == 409
     _, b = api.reserva(hid, "2026-10-06", "2026-10-08", tipo="chale")
     api.post(f"/api/reservas/{b['id']}/checkin", {})
-    assert api.post(f"/api/reservas/{b['id']}/no-show")[0] == 409        # hospedada não vira no-show
+    assert api.post(f"/api/reservas/{b['id']}/no-show")[0] == 409        # hospedada nêo vira no-show
 
 
 def test_bloqueio_de_quarto_reduz_unidades_e_avisa_conflito(api):
     hid = api.hospede()
     for _ in range(3):
         assert api.reserva(hid, "2026-10-15", "2026-10-16")[0] == 201     # standard lotado na noite 15
-    st, r = api.post("/api/bloqueios", {"quarto": "103", "de": "2026-10-15", "ate": "2026-10-16", "motivo": "manutenção"})
+    st, r = api.post("/api/bloqueios", {"quarto": "103", "de": "2026-10-15", "ate": "2026-10-16", "motivo": "manutençêo"})
     assert st == 201 and len(r["conflitos"]) == 3                        # 3 reservas para 2 unidades restantes
     assert "standard" not in api.opcoes("2026-10-15", "2026-10-16")      # noite 15: max(0, 3 − 3 − 1) = 0
     assert api.opcoes("2026-10-16", "2026-10-17")["standard"]["disponiveis"] == 2   # noite 16: 3 − 0 − 1
     assert api.opcoes("2026-10-17", "2026-10-18")["standard"]["disponiveis"] == 3   # fora do bloqueio
     st, lista = api.get("/api/bloqueios?quarto=103")
-    assert [b["motivo"] for b in lista["bloqueios"]] == ["manutenção"]
+    assert [b["motivo"] for b in lista["bloqueios"]] == ["manutençêo"]
     assert api.delete(f"/api/bloqueios/{r['id']}")[0] == 204
     assert api.opcoes("2026-10-16", "2026-10-17")["standard"]["disponiveis"] == 3
-    # bloqueio por tipo (chalé não tem quarto) sem conflito
+    # bloqueio por tipo (chalé nêo tem quarto) sem conflito
     st, r = api.post("/api/bloqueios", {"tipo": "chale", "de": "2026-10-20", "ate": "2026-10-20", "motivo": "pintura"})
     assert st == 201 and r["conflitos"] == []
     assert "chale" not in api.opcoes("2026-10-20", "2026-10-21")
@@ -221,7 +221,7 @@ def test_dia_chegadas_saidas_hospedados(api):
     _, b = api.reserva(hid, "2026-10-06", "2026-10-07", tipo="suite")  # chega hoje, sai 07
     api.post(f"/api/reservas/{b['id']}/checkin", {})
     _, c = api.reserva(hid, "2026-10-07", "2026-10-08", tipo="chale")
-    api.post(f"/api/reservas/{c['id']}/cancelar")                      # cancelada não aparece
+    api.post(f"/api/reservas/{c['id']}/cancelar")                      # cancelada nêo aparece
     st, r = api.get("/api/dia?data=2026-10-07")
     assert st == 200 and r["data"] == "2026-10-07"
     assert [x["id"] for x in r["chegadas"]] == [a["id"]]

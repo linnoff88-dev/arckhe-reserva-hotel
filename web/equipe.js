@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 let token = '';
 let tipos = [];
-const money = value => value == null ? 'Não informado' : Number(value).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const money = value => value == null ? 'Nêo informado' : Number(value).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const day = value => value ? value.split('-').reverse().join('/') : '—';
 const enc = encodeURIComponent;
 function node(tag, text, className) { const n = document.createElement(tag); if (text != null) n.textContent = text; if (className) n.className = className; return n; }
@@ -12,7 +12,7 @@ async function api(path, method='GET', body) {
   const data = response.status === 204 ? null : await response.json();
   if (!response.ok) {
     if (response.status === 401) { logout(); throw new Error('Token inválido. Informe o token da pousada e entre novamente.'); }
-    throw new Error('Operação não realizada: ' + (data.erro || response.status) + '. Confira os campos e tente novamente.');
+    throw new Error('Operaçêo nêo realizada: ' + (data.erro || response.status) + '. Confira os campos e tente novamente.');
   } return data;
 }
 async function run(control, task) {
@@ -45,7 +45,7 @@ function values(form) {
     else if(input.value !== '') result[input.name]=input.type==='number'?Number(input.value):input.value;
   } return result;
 }
-const origins=[['balcao','Balcão'],['direta','Direta'],['booking','Booking'],['airbnb','Airbnb'],['outra','Outra']];
+const origins=[['balcao','Balcêo'],['direta','Direta'],['booking','Booking'],['airbnb','Airbnb'],['outra','Outra']];
 function kindOptions(select) { const previous=select.value; select.replaceChildren(); for(const t of tipos){const o=node('option',t.nome);o.value=t.id;select.append(o);} if(tipos.some(t=>t.id===previous))select.value=previous; }
 async function loadTypes() { tipos=(await api('/api/tipos')).tipos; document.querySelectorAll('[data-tipos]').forEach(kindOptions); }
 function typeField(form) { const s=field(form,'tipo','Tipo','text',true,[]);s.dataset.tipos='';kindOptions(s);return s; }
@@ -55,22 +55,22 @@ async function occupation() {
 }
 async function today() {
   const data=await api('/api/dia?'+new URLSearchParams(values($('form-dia'))));const root=$('dia-dados');root.replaceChildren(node('p',`${data.hospedados} reservas hospedadas neste dia`));
-  for(const [title,rows] of [['Chegadas',data.chegadas],['Saídas',data.saidas]]) {const div=node('div');root.append(node('h3',title),div);table(div,[['Reserva',r=>'#'+r.id],['Hóspede',r=>r.nome||r.origem],['Tipo / quarto',r=>r.tipo+' / '+(r.quarto||'sem quarto')],['Situação',r=>r.status]],rows);}
+  for(const [title,rows] of [['Chegadas',data.chegadas],['Saídas',data.saidas]]) {const div=node('div');root.append(node('h3',title),div);table(div,[['Reserva',r=>'#'+r.id],['Hóspede',r=>r.nome||r.origem],['Tipo / quarto',r=>r.tipo+' / '+(r.quarto||'sem quarto')],['Situaçêo',r=>r.status]],rows);}
 }
 async function refreshReservations() {
   const filter=values($('form-reservas')); if(Boolean(filter.de)!==Boolean(filter.ate))throw new Error('Preencha as duas datas do período ou deixe ambas vazias.');
   const data=await api('/api/reservas?'+new URLSearchParams(filter)),root=$('reservas-dados');root.replaceChildren();
   if(!data.reservas.length)root.append(node('p','Nenhuma reserva encontrada.','hint'));
   for(const r of data.reservas) {
-    const item=node('article',null,'record');item.append(node('h3',`#${r.id} · ${r.nome||r.origem} · ${r.status}`),node('p',`${day(r.checkin)} a ${day(r.checkout)} · ${r.tipo} · quarto ${r.quarto||'não atribuído'} · ${r.origem}`),node('p',`Total ${money(r.total)} · sinal ${money(r.sinal)} (${r.sinal_pago?'pago':'pendente'})`));
-    const detail=node('details');detail.append(node('summary','Dados e observações'),node('p',`Telefone: ${r.telefone||'não informado'} · Chegada ${r.chegada_confirmada?'confirmada':'não confirmada'}`),node('p',`Pré-check-in: ${r.pre_checkin||'não informado'}`));
+    const item=node('article',null,'record');item.append(node('h3',`#${r.id} · ${r.nome||r.origem} · ${r.status}`),node('p',`${day(r.checkin)} a ${day(r.checkout)} · ${r.tipo} · quarto ${r.quarto||'nêo atribuído'} · ${r.origem}`),node('p',`Total ${money(r.total)} · sinal ${money(r.sinal)} (${r.sinal_pago?'pago':'pendente'})`));
+    const detail=node('details');detail.append(node('summary','Dados e observações'),node('p',`Telefone: ${r.telefone||'nêo informado'} · Chegada ${r.chegada_confirmada?'confirmada':'nêo confirmada'}`),node('p',`Pré-check-in: ${r.pre_checkin||'nêo informado'}`));
     const edit=node('form');field(edit,'hospede_id','ID do hóspede','number',false).value=r.hospede_id??'';field(edit,'total','Total em reais','number',false).value=r.total??'';field(edit,'observacoes','Observações','textarea',false).value=r.observacoes||'';edit.append(node('button','Salvar dados'));bind(edit,async f=>{const data=values(f);data.observacoes=f.elements.observacoes.value;await api('/api/reservas/'+r.id,'PUT',data);await refreshReservations();});detail.append(edit);item.append(detail);
     const actions=node('div',null,'actions');
     const act=async(action,body={})=>{const result=await api(`/api/reservas/${r.id}/${action}`,'POST',body);await refreshReservations();await today();await occupation();if(action==='cancelar')alert(result.gratis?'Reserva cancelada sem custo.':'Reserva cancelada; sinal retido conforme a política.');};
     actions.append(button(r.sinal_pago?'Marcar sinal pendente':'Marcar sinal pago',()=>act('sinal',{pago:!r.sinal_pago}),true));
     if(r.status==='confirmada') {
       const f=node('form');field(f,'quarto','Quarto (vazio = automático)','text',false);f.append(node('button','Fazer check-in'));bind(f,form=>act('checkin',values(form)));item.append(f);
-      actions.append(button('Registrar no-show',async()=>{if(confirm(`Registrar ausência na reserva #${r.id}? As noites serão liberadas.`))await act('no-show');},true));
+      actions.append(button('Registrar no-show',async()=>{if(confirm(`Registrar ausência na reserva #${r.id}? As noites serêo liberadas.`))await act('no-show');},true));
     }
     if(r.status==='hospedada')actions.append(button('Fazer check-out',()=>act('checkout')));
     if(['confirmada','hospedada'].includes(r.status))actions.append(button('Cancelar reserva',async()=>{if(confirm(`Cancelar a reserva #${r.id}? A política de sinal será aplicada.`))await act('cancelar');},true));
@@ -84,7 +84,7 @@ async function queue() {
 // Each registration form uses the same field definitions for creation and editing.
 const schemas={
   hospedes:[['nome','Nome'],['telefone','Telefone','tel'],['email','E-mail','email',false],['documento','Documento','text',false],['consentimento_marketing','Aceita mensagens de marketing','checkbox',false]],
-  tipos:[['id','Identificador'],['nome','Nome'],['unidades','Unidades','number'],['adultos_max','Máximo de adultos','number'],['criancas_max','Máximo de crianças','number'],['ocupacao_base','Ocupação base','number'],['tarifa_base','Diária base (R$)','number'],['pessoa_extra','Pessoa extra (R$)','number']],
+  tipos:[['id','Identificador'],['nome','Nome'],['unidades','Unidades','number'],['adultos_max','Máximo de adultos','number'],['criancas_max','Máximo de crianças','number'],['ocupacao_base','Ocupaçêo base','number'],['tarifa_base','Diária base (R$)','number'],['pessoa_extra','Pessoa extra (R$)','number']],
   quartos:[['id','Número / identificador'],['tipo','Tipo']],
   temporadas:[['id','Identificador'],['nome','Nome'],['tipo','Temporada','text',true,[['alta','Alta'],['baixa','Baixa'],['feriado','Feriado']]],['de','Primeira noite','date'],['ate','Última noite','date']],
   'estadias-minimas':[['de','Primeira noite','date'],['ate','Última noite','date'],['noites','Mínimo de noites','number']],
@@ -92,7 +92,7 @@ const schemas={
   bloqueios:[['tipo','Tipo'],['quarto','Quarto (opcional)','text',false],['de','Primeira noite','date'],['ate','Última noite','date'],['motivo','Motivo']],
   faq:[['perguntas','Perguntas (uma por linha)','textarea'],['resposta','Resposta','textarea']]
 };
-const titles={hospedes:'Hóspedes',tipos:'Tipos de acomodação',quartos:'Quartos',temporadas:'Tarifas por temporada','estadias-minimas':'Estadias mínimas',fechamentos:'Fechamentos',bloqueios:'Bloqueios',faq:'Perguntas frequentes'};
+const titles={hospedes:'Hóspedes',tipos:'Tipos de acomodaçêo',quartos:'Quartos',temporadas:'Tarifas por temporada','estadias-minimas':'Estadias mínimas',fechamentos:'Fechamentos',bloqueios:'Bloqueios',faq:'Perguntas frequentes'};
 function registrationForm(collection, row) {
   const form=node('form'); for(const args of schemas[collection]){
     if(row && args[0]==='id')continue;
@@ -112,7 +112,7 @@ async function registrations() {
       for(const row of rows){const article=node('article',null,'record');article.append(node('h3',`#${row.id} ${row.nome||row.motivo||row.tipo||''}`));
         const dl=node('dl');for(const [key,value] of Object.entries(row)){dl.append(node('dt',schemas[collection].find(f=>f[0]===key)?.[1]||key),node('dd',typeof value==='object'?JSON.stringify(value):String(value)));}article.append(dl);
         if(['hospedes','tipos'].includes(collection)){const edit=node('details');edit.append(node('summary','Editar cadastro'));const f=registrationForm(collection,row);bind(f,async form=>{await api(`/api/${collection}/${enc(row.id)}`,'PUT',values(form));await loadTypes();await load();});edit.append(f);article.append(edit);}
-        article.append(button(collection==='hospedes'?'Anonimizar hóspede':collection==='tipos'?'Desativar tipo':'Remover cadastro',async()=>{if(!confirm(`Confirmar ${collection==='hospedes'?'anonimização dos dados pessoais e cancelamento das reservas confirmadas':'remoção / desativação'} de #${row.id}?`))return;await api(`/api/${collection}/${enc(row.id)}`,'DELETE');await loadTypes();await load();},true));list.append(article);
+        article.append(button(collection==='hospedes'?'Anonimizar hóspede':collection==='tipos'?'Desativar tipo':'Remover cadastro',async()=>{if(!confirm(`Confirmar ${collection==='hospedes'?'anonimizaçêo dos dados pessoais e cancelamento das reservas confirmadas':'remoçêo / desativaçêo'} de #${row.id}?`))return;await api(`/api/${collection}/${enc(row.id)}`,'DELETE');await loadTypes();await load();},true));list.append(article);
       }
     };
     details.append(button('Atualizar lista',load,true),list);const form=registrationForm(collection);bind(form,async f=>{

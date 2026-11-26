@@ -14,7 +14,7 @@ def test_lembrete_dentro_do_prazo_uma_vez(api):
     pa = api.hospede("Maria", A)
     pb = api.hospede("José", B)
     _, a = api.reserva(pa, "2026-10-09", "2026-10-11")   # 09 − 3 = 06 ≤ 06 < 09 → avisa hoje
-    _, b = api.reserva(pb, "2026-10-10", "2026-10-12")   # 10 − 3 = 07 > 06 → ainda não
+    _, b = api.reserva(pb, "2026-10-10", "2026-10-12")   # 10 − 3 = 07 > 06 → ainda nêo
     assert api.rodar() == 1
     [m] = api.saida("lembrete")
     assert m["reserva_id"] == a["id"] and m["telefone"] == A_N and m["hospede_id"] == pa
@@ -24,7 +24,7 @@ def test_lembrete_dentro_do_prazo_uma_vez(api):
     assert api.rodar() == 0
     assert api.rodar("2026-10-07T09:00") == 1
     assert [x["reserva_id"] for x in api.saida("lembrete")] == [a["id"], b["id"]]
-    assert api.rodar("2026-10-09T09:00") == 0                 # hoje = check-in de a → não é "< checkin"
+    assert api.rodar("2026-10-09T09:00") == 0                 # hoje = check-in de a → nêo é "< checkin"
 
 
 def test_lembrete_sem_sinal_quando_pago(api):
@@ -45,8 +45,8 @@ def test_responder_1_confirma_chegada_e_recebe_pre_checkin(api):
     r = norm(api.msg(A, "1"))
     assert "confirmad" in r and "documento" in r
     assert api.get(f"/api/reservas/{a['id']}")[1]["chegada_confirmada"] is True
-    assert "recebid" in norm(api.msg(A, "Maria Silva, CPF 123.456.789-00 e João Silva, RG 12.345"))
-    assert api.get(f"/api/reservas/{a['id']}")[1]["pre_checkin"] == "Maria Silva, CPF 123.456.789-00 e João Silva, RG 12.345"
+    assert "recebid" in norm(api.msg(A, "Maria Silva, CPF 123.456.789-00 e Joêo Silva, RG 12.345"))
+    assert api.get(f"/api/reservas/{a['id']}")[1]["pre_checkin"] == "Maria Silva, CPF 123.456.789-00 e Joêo Silva, RG 12.345"
     assert api.msg(A, "tem estacionamento") == "Temos estacionamento gratuito para hóspedes."  # saiu do fluxo
 
 
@@ -145,7 +145,7 @@ def test_pos_estadia_so_com_consentimento(api):
     assert api.rodar("2026-10-10T09:00") == 1
     [m] = api.saida("pos_estadia")
     assert m["telefone"] == A_N
-    assert "reservar direto" in norm(m["texto"]) and "café da manhã incluso" in m["texto"]
+    assert "reservar direto" in norm(m["texto"]) and "café da manhê incluso" in m["texto"]
     assert api.rodar("2026-10-11T09:00") == 0
 
 

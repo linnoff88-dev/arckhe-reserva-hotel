@@ -1,7 +1,7 @@
-"""Testes de aceitação caixa-preta do reserva-hotel (contrato: docs/ESPECIFICACAO.md).
+"""Testes de aceitaçêo caixa-preta do reserva-hotel (contrato: docs/ESPECIFICACAO.md).
 
 Sobem `./reserva serve --porta 0 --dados <tmp>` com relógio fixo e falam só HTTP/CLI,
-então valem para qualquer linguagem de implementação.
+entêo valem para qualquer linguagem de implementaçêo.
 """
 import json
 import os
@@ -108,8 +108,8 @@ SERVIDORES = []
 
 @pytest.fixture(autouse=True)
 def _parar_servidores():
-    """Para todo Servidor criado no teste, mesmo que uma asserção falhe antes do parar() explícito
-    (evita `reserva serve` órfão quando o teste sobe o servidor fora de try/finally)."""
+    """Para todo Servidor criado no teste, mesmo que uma asserçêo falhe antes do parar() explícito
+    (evita `reserva serve` órfêo quando o teste sobe o servidor fora de try/finally)."""
     yield
     while SERVIDORES:
         SERVIDORES.pop().parar()
@@ -126,7 +126,7 @@ class Servidor:
     def subir(self):
         exe = RAIZ / "reserva"
         if not exe.exists():
-            pytest.fail("./reserva não existe (ponto de entrada da seção 1 da especificação)")
+            pytest.fail("./reserva nêo existe (ponto de entrada da seçêo 1 da especificaçêo)")
         env = {k: v for k, v in os.environ.items() if not k.startswith(("EVOLUTION_", "TELEGRAM_", "WEBHOOK_"))}
         env.update(RESERVA_AGORA=self.agora, **self.env)
         self.proc = subprocess.Popen(
@@ -144,8 +144,8 @@ class Servidor:
         primeira = (linha.get("v") or "").strip()
         if not primeira.startswith("PORTA="):
             self.parar()
-            pytest.fail(f"servidor não imprimiu PORTA=<n> na 1ª linha (veio {primeira!r})")
-        # drena o resto do stdout para o processo não travar com o pipe cheio
+            pytest.fail(f"servidor nêo imprimiu PORTA=<n> na 1ª linha (veio {primeira!r})")
+        # drena o resto do stdout para o processo nêo travar com o pipe cheio
         threading.Thread(target=lambda: [None for _ in self.proc.stdout], daemon=True).start()
         return Cliente(f"http://127.0.0.1:{int(primeira.split('=', 1)[1])}")
 

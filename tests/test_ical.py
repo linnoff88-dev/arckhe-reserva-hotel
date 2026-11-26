@@ -1,4 +1,4 @@
-"""Seção 11: exportação iCal por tipo e por quarto; importação de .ics enviado pela equipe. Agora = 06/10/2026."""
+"""Seçêo 11: exportaçêo iCal por tipo e por quarto; importaçêo de .ics enviado pela equipe. Agora = 06/10/2026."""
 import re
 
 SEG = "ical-teste"
@@ -90,7 +90,7 @@ def test_reimportacao_substitui_e_mantem_hospedada(api):
     assert api.get(f"/api/reservas/{rb['id']}")[1]["status"] == "hospedada"
     assert api.opcoes("2026-11-05", "2026-11-07")["chale"]["disponiveis"] == 1
     assert "chale" not in api.opcoes("2026-11-20", "2026-11-22")
-    # outra origem no mesmo tipo não é tocada
+    # outra origem no mesmo tipo nêo é tocada
     api.post("/api/ical/importar", {"origem": "booking", "tipo": "chale", "ics": ics(("20261201", "20261203", "X"))})
     st, r = api.post("/api/ical/importar", {"origem": "airbnb", "tipo": "chale", "ics": texto2})
     assert (r["importadas"], r["canceladas"]) == (0, 0)

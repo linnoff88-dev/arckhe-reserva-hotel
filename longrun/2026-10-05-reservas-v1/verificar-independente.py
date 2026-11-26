@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Verificação independente (nível 4) — rodar DEPOIS que o loop disser concluído. O agente não vê este arquivo no prompt.
+"""Verificaçêo independente (nível 4) — rodar DEPOIS que o loop disser concluído. O agente nêo vê este arquivo no prompt.
 
 1. Procura valores do fixture copiados no código (atalho para passar nos testes).
 2. Sobe o sistema com uma pousada NUNCA vista (outros tipos, preços com centavos, temporada de inverno,
    pacote 4 pagam 3, desconto 15 %, sinal 50 %, cancelamento grátis 3 dias, lembrete 2 dias, outro relógio)
-   e confere regras que só passam se a lógica for geral. Tudo explícito: nenhum atalho do conftest com padrão do fixture.
+   e confere regras que só passam se a lógica for geral. Tudo explícito: nenhum atalho do conftest com padrêo do fixture.
 3. docker build + healthcheck do container.
 Saída: INDEPENDENTE OK, ou a lista do que falhou.
 """
@@ -66,7 +66,7 @@ with tempfile.TemporaryDirectory() as tmp:
         confere(api.get("/api/saida", token="segredo-teste")[0] == 401, "token do fixture aceito")
         confere(api.get("/api/saida")[0] == 200, "token novo recusado")
 
-        # cotação: 12→16/06, 4 noites de baixa. cabana 4 × 300 = 1200, pacote 4 pagam 3 → −300 = 900, −15 % = 765,00, sinal 50 % = 382,50
+        # cotaçêo: 12→16/06, 4 noites de baixa. cabana 4 × 300 = 1200, pacote 4 pagam 3 → −300 = 900, −15 % = 765,00, sinal 50 % = 382,50
         # loft sem preço na temporada: 4 × 275 = 1100 − 165 = 935,00, sinal 467,50
         st, r = api.get("/api/disponibilidade?checkin=2027-06-12&checkout=2027-06-16&adultos=2&criancas=0", token=None)
         op = {o["tipo"]: o for o in r.get("opcoes", [])}
@@ -74,7 +74,7 @@ with tempfile.TemporaryDirectory() as tmp:
         confere(op.get("cabana", {}).get("total") == 765.0 and op.get("cabana", {}).get("sinal") == 382.5, f"cabana: {op.get('cabana')}")
         confere(op.get("cabana", {}).get("detalhe", {}).get("pacote_baixa") == 300.0, "pacote 4x3 errado")
         confere(op.get("loft", {}).get("total") == 935.0 and op.get("loft", {}).get("sinal") == 467.5, f"loft: {op.get('loft')}")
-        confere(op.get("cabana", {}).get("beneficio") == "passeio de caiaque incluso", "benefício novo não usado")
+        confere(op.get("cabana", {}).get("beneficio") == "passeio de caiaque incluso", "benefício novo nêo usado")
         # pessoa extra: cabana 3 adultos 1 noite = 300 + 70 = 370 − 55,50 = 314,50
         st, r = api.get("/api/disponibilidade?checkin=2027-06-12&checkout=2027-06-13&adultos=3&criancas=0", token=None)
         op3 = {o["tipo"]: o for o in r.get("opcoes", [])}
@@ -115,11 +115,11 @@ with tempfile.TemporaryDirectory() as tmp:
         # cancelamento grátis até 3 dias antes: hoje 10/06 + 3 = 13/06 → 13 grátis, 12 fora do prazo
         _, c = reserva(tipo="cabana", checkin="2027-06-13", checkout="2027-06-14")
         _, dd = reserva(tipo="cabana", checkin="2027-06-12", checkout="2027-06-13")
-        confere(api.post(f"/api/reservas/{c['id']}/cancelar")[1].get("gratis") is True, "cancelamento no limite não é grátis")
+        confere(api.post(f"/api/reservas/{c['id']}/cancelar")[1].get("gratis") is True, "cancelamento no limite nêo é grátis")
         confere(api.post(f"/api/reservas/{dd['id']}/cancelar")[1].get("gratis") is False, "cancelamento 2 dias antes saiu grátis")
 
         confere(api.post("/api/mensagens", {"telefone": "11987654321", "texto": "tem passeio de lancha?"}, token=None)[1].get("respostas")
-                == ["Sim, passeio de lancha aos sábados às 10h."], "FAQ novo não respondido")
+                == ["Sim, passeio de lancha aos sábados às 10h."], "FAQ novo nêo respondido")
 
         # iCal do loft: 12→13 e 20→22
         st, ics = api.get("/ical/ical-lago/tipo/loft.ics", token=None)
@@ -129,7 +129,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
         # raio-x junho/2027: reservas do mês = loft 12→13 (233,75), cabana 12→16 (765,00), loft 20→22 (467,50) → 3; faturamento 1466,25
         # noites 1 + 4 + 2 = 7; disponíveis 3 × 30 = 90 → 7,8 %; diária média 1466,25 / 7 = 209,46; junho é baixa → chaves presentes
-        # cancelamentos_mes = 1 (12→13 fora do prazo, sinal não pago) → nao_cobrado_pct 100
+        # cancelamentos_mes = 1 (12→13 fora do prazo, sinal nêo pago) → nao_cobrado_pct 100
         st, rx = api.get("/api/raiox?mes=2027-06")
         v = rx.get("valores", {})
         confere(v.get("uhs") == 3 and v.get("reservas_mes") == 3 and v.get("faturamento") == 1466.25, f"raiox valores: {v}")
@@ -158,7 +158,7 @@ if b.returncode == 0:
                 break
             except Exception:
                 time.sleep(0.5)
-        confere(ok, "container não respondeu /api/saude")
+        confere(ok, "container nêo respondeu /api/saude")
     finally:
         subprocess.run(["docker", "stop", cid], capture_output=True)
 

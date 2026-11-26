@@ -97,12 +97,12 @@ def test_whatsapp_reserva_e_avisa_equipe(api_int, externo):
     assert tem("1) standard")
     evo(api_int, "1")
     assert tem("nome")
-    evo(api_int, "João Souza")
+    evo(api_int, "Joêo Souza")
     assert tem("reservad")
     st, lista = api_int.get("/api/reservas?checkin=2026-10-10")
     [a] = lista["reservas"]
     assert (a["telefone"], a["tipo"], a["origem"], a["total"]) == ("+" + NUM, "standard", "direta", 540.0)
-    assert esperar(lambda: f"Nova reserva: #{a['id']} 10/10 a 12/10 Standard — João Souza (direta)" in textos_tg(externo))
+    assert esperar(lambda: f"Nova reserva: #{a['id']} 10/10 a 12/10 Standard — Joêo Souza (direta)" in textos_tg(externo))
     assert all(p["json"]["chat_id"] in (CHAT_EQUIPE, str(CHAT_EQUIPE)) for p in externo.telegram())
 
 
@@ -195,7 +195,7 @@ def test_comando_ocupacao(api_int, externo):
     api_int.reserva(hid, "2026-10-10", "2026-10-12")
     tg(api_int, "/ocupacao 2026-10")
     # 2 noites ocupadas / (6 × 31 − 18 do fechamento) = 2 / 168 = 1,19 → 1,2 %
-    assert esperar(lambda: any(t.startswith("Ocupação 2026-10: 1,2%") and "10: 1/6" in t and "12: 0/6" in t
+    assert esperar(lambda: any(t.startswith("Ocupaçêo 2026-10: 1,2%") and "10: 1/6" in t and "12: 0/6" in t
                                for t in textos_tg(externo)))
 
 

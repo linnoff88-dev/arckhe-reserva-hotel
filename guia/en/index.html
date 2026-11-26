@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reserva Hotel — booking system for inns and hotels, iCal and a Telegram team desk</title>
 <meta name="description" content="Open booking system for a small inn or hotel, already implemented (v0.9.0, 98/98 tests, independent verification passed): per-night availability, seasonal rates, direct booking in chat and on WhatsApp, iCal for Booking and Airbnb, and staff on Telegram. Python and SQLite, Docker for the VPS.">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/reserva-hotel/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/reserva-hotel/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/reserva-hotel/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -39,8 +39,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .ARCKHÉ:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -105,9 +105,9 @@
   <a class="brand" href="#top"><span class="emoji">🏨</span> Reserva Hotel</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#oque">What it is</a>
@@ -117,7 +117,7 @@
     <a class="sec" href="#roadmap">Roadmap</a>
     <span class="lang"><a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
-    <a class="btn" href="https://github.com/inematds/reserva-hotel" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/reserva-hotel" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -130,7 +130,7 @@
       <p class="lead">A booking system for a small inn or hotel, already implemented: per-night availability with no overbooking, seasonal rates, direct booking in the chat and on WhatsApp, an iCal calendar for Booking and Airbnb, and the staff on Telegram. <strong>Version 0.9.0, 98 of 98 tests passing and independent verification approved (Docker included). Clone it, configure your inn and run it.</strong></p>
       <div class="cta">
         <a class="btn" href="#guia">Start the guide</a>
-        <a class="btn ghost" href="https://github.com/inematds/reserva-hotel" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/reserva-hotel" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </div>
     <figure><img src="../assets/banner-en.jpg" alt="Reserva Hotel banner: per-night availability, direct booking, iCal for Booking and Airbnb, and the staff on Telegram"></figure>
@@ -148,12 +148,12 @@
 <section id="oque"><div class="wrap">
   <span class="chip">What it is</span>
   <h2>A ready system, built from the contract to 98 green tests</h2>
-  <p class="sub">The application is in the repository and it works: <code>./reserva serve</code> starts the guest chat and the staff page. It was built from a contract, a test suite and guardrails that kept the agent from cheating, with Claude Code and Codex running on the subscription. Its sibling <a href="https://inematds.github.io/atende-clinica/guia/" target="_blank" rel="noopener">Atende Clínica</a> was built the same way and closed 93 of 93 tests.</p>
+  <p class="sub">The application is in the repository and it works: <code>./reserva serve</code> starts the guest chat and the staff page. It was built from a contract, a test suite and guardrails that kept the agent from cheating, with Claude Code and Codex running on the subscription. Its sibling <a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">Atende Clínica</a> was built the same way and closed 93 of 93 tests.</p>
   <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-en.jpg" alt="Per-night availability, seasonal rates, direct booking, iCal for Booking and Airbnb, stay cycle, staff on Telegram, privacy law and Raio-X" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🏨 The system</h3><p>Room types and numbered rooms, per-night availability (check-in inclusive, check-out exclusive) with no overbooking, minimum stay, closures and blocks. Seasonal rates with a low-season package (for example, stay 3 nights, pay 2) and a direct-booking discount. Python 3 with the standard library only and SQLite, one inn per installation.</p></div>
     <div class="card"><h3>📦 How it was built</h3><p>A 20-section specification, 98 black-box tests, 17 proposed and accepted decisions, a map to Raio-X, prompts for <code>/goal</code> and for the headless loop, and the guardrails that froze the contract. An adversarial validator fixed 13 problems in the plan before execution. All of it stays in the repository, in case you want to redo or adapt it.</p></div>
-    <div class="card"><h3>📈 The Raio-X de Margem rules</h3><p>A guest who books direct pays no OTA commission, and the low season gets its own price and package. The system returns <code>receita_ota</code>, <code>retorno_atual_pct</code>, <code>ocupacao_baixa_pct</code> and other figures to the <a href="https://inematds.github.io/raio-x-margem/guia/" target="_blank" rel="noopener">Raio-X de Margem</a> panel, which is the source of the business rules.</p></div>
+    <div class="card"><h3>📈 The Raio-X de Margem rules</h3><p>A guest who books direct pays no OTA commission, and the low season gets its own price and package. The system returns <code>receita_ota</code>, <code>retorno_atual_pct</code>, <code>ocupacao_baixa_pct</code> and other figures to the <a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">Raio-X de Margem</a> panel, which is the source of the business rules.</p></div>
   </div>
 </div></section>
 
@@ -191,7 +191,7 @@
 <span class="k">python3</span> -m pip install pytest   <span class="c"># optional</span></pre></div>
     <div class="card"><h3>Docker, Evolution and Telegram</h3><p>Docker runs the system on the VPS. An Evolution instance and a Telegram bot only if you want those channels; the credentials live in <code>.env</code>.</p><pre><span class="c"># check</span>
 <span class="k">docker</span> --version</pre></div>
-    <div class="card"><h3>Claude Code or Codex (optional)</h3><p>Only to redo or adapt, on the subscription, no paid API. For the headless loop, clone <a href="https://github.com/inematds/execucao-longa" target="_blank" rel="noopener">execucao-longa</a> into <code>~/projetos</code>.</p><pre><span class="c"># check</span>
+    <div class="card"><h3>Claude Code or Codex (optional)</h3><p>Only to redo or adapt, on the subscription, no paid API. For the headless loop, clone <a href="https://github.com/linnoff88-dev/execucao-longa" target="_blank" rel="noopener">execucao-longa</a> into <code>~/projetos</code>.</p><pre><span class="c"># check</span>
 <span class="k">codex</span> --version   <span class="c"># or: claude --version</span></pre></div>
   </div>
 </div></section>
@@ -204,7 +204,7 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Clone the repository and check the tests</h3>
     <p><code>./reserva</code> is already in the repository. The whole acceptance suite should pass.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/reserva-hotel</span> && <span class="k">cd</span> reserva-hotel
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/reserva-hotel</span> && <span class="k">cd</span> reserva-hotel
 <span class="k">./reserva</span> --help                               <span class="c"># serve, backup, restaurar, raiox</span>
 <span class="k">python3</span> -m pytest -q tests/ | tail -1          <span class="c"># 98 passed</span></pre>
   </div></div>
@@ -280,7 +280,7 @@ test_lgpd_raiox.py             4</pre></div>
     <div class="card"><h3>Validated by an adversarial agent</h3><p>A validator that never saw the planning checked tests against the specification, redid 70 calculations and tried to break the guardrails. It found and fixed 13 problems, 3 of which would have blocked the run. The full report is in <code>docs/VALIDACAO.md</code>.</p></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h3>The business rules come from Raio-X</h3><p>Direct booking versus OTA commission, low season with a package and returning guests: <code>docs/MAPA-RAIO-X.md</code> links each leak in the <code>hotel</code> package to a v1 piece or to the reason it stays out. Details in the <a href="https://inematds.github.io/raio-x-margem/guia/" target="_blank" rel="noopener">Raio-X de Margem guide</a>.</p></div>
+    <div class="card"><h3>The business rules come from Raio-X</h3><p>Direct booking versus OTA commission, low season with a package and returning guests: <code>docs/MAPA-RAIO-X.md</code> links each leak in the <code>hotel</code> package to a v1 piece or to the reason it stays out. Details in the <a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">Raio-X de Margem guide</a>.</p></div>
     <div class="card"><h3>Brazilian rules built in</h3><p>The LGPD privacy law (reminder as contract performance, post-stay only with consent, export and anonymize) and care with the rate-parity clause of Booking's contract in Brazil: no public page shows a price, and the direct discount only appears in the 1:1 conversation. The inn owner validates this point.</p></div>
   </div>
 </div></section>
@@ -288,7 +288,7 @@ test_lgpd_raiox.py             4</pre></div>
 <section id="roadmap"><div class="wrap">
   <span class="chip">Roadmap</span>
   <h2>Where it is and where it goes</h2>
-  <p class="sub">The plan was validated and the implementation is done: v0.9.0, 98 of 98 tests and independent verification passed, through the <a href="https://inematds.github.io/execucao-longa/guia/" target="_blank" rel="noopener">execucao-longa</a> method. <a href="https://inematds.github.io/atende-clinica/guia/" target="_blank" rel="noopener">Atende Clínica</a> followed the same path and closed 93 of 93. The next step depends on the inn owner.</p>
+  <p class="sub">The plan was validated and the implementation is done: v0.9.0, 98 of 98 tests and independent verification passed, through the <a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">execucao-longa</a> method. <a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">Atende Clínica</a> followed the same path and closed 93 of 93. The next step depends on the inn owner.</p>
   <div class="phase"><div class="tag">Plan ✅</div><div class="d"><strong>Specification, tests and guardrails validated</strong><span>20-section contract, 98 acceptance tests, proposed decisions, map to Raio-X and adversarial validation completed on 2026-10-05.</span></div></div>
   <div class="phase"><div class="tag">Build ✅</div><div class="d"><strong>System built and verified</strong><span>Completed on 2026-10-19: v0.9.0, <code>98 passed</code>, <code>LIMITES OK</code> and <code>INDEPENDENTE OK</code> (never-seen inn, real <code>docker build</code> and healthcheck).</span></div></div>
   <div class="phase"><div class="tag">Pilot</div><div class="d"><strong>At a real inn, with the owner</strong><span>Up to you: real Evolution (WhatsApp) and Telegram credentials, deploy on your VPS, real room types, rooms, seasons and FAQ, staff operating <code>/</code> and <code>/equipe</code>, iCal registered on Booking and Airbnb, and tracking direct bookings, low-season occupancy and returns on the Raio-X Recovery Panel.</span></div></div>
@@ -299,8 +299,8 @@ test_lgpd_raiox.py             4</pre></div>
   <div class="wrap">
     <div class="pill">Python 3 · standard library</div><div class="pill">SQLite</div><div class="pill">Docker</div><div class="pill">Evolution API</div><div class="pill">Telegram</div><div class="pill">iCal</div>
     <p style="margin-top:18px">Reserva Hotel · open system v0.9.0 ·
-      <a href="https://github.com/inematds/reserva-hotel">inematds/reserva-hotel</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+      <a href="https://github.com/linnoff88-dev/reserva-hotel">linnoff88-dev/reserva-hotel</a> ·
+      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>
 

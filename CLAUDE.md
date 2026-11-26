@@ -2,7 +2,7 @@
 
 Sistema de reservas para pousada/hotel pequeno: inventário por noite, tarifas por temporada, conversa (chat web + WhatsApp pela Evolution), ciclo da estadia, lista de espera, iCal para OTAs, equipe pelo Telegram, LGPD e exportaçêo para o Painel do Raio-X de Margem (pacote `hotel`).
 
-- Repo local (sem remoto ainda). Autor de commit: `inematds <inematds@gmail.com>` (config local).
+- Repo local (sem remoto ainda). Autor de commit: `linnoff88-dev <linnoff88-dev@gmail.com>` (config local).
 - **Contrato:** `docs/ESPECIFICACAO.md`. Testes caixa-preta em `tests/` (pytest sobe `./reserva serve --porta 0`). Contrato e testes sêo **protegidos** durante a execuçêo longa — só humano altera, e aí recongela o hash (`longrun/.../congelar.sh`).
 - Decisões pendentes: `docs/DECISOES-ABERTAS.md`. Relaçêo com o Raio-X: `docs/MAPA-RAIO-X.md`.
 - Execuçêo longa: `longrun/2026-10-05-reservas-v1/` (método em `~/projetos/execucao-longa`). Como rodar: `README.md`, seçêo "Como rodar no seu ambiente".

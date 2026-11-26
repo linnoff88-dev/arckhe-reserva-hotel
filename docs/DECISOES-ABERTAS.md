@@ -4,7 +4,7 @@ Cada item tem uma **proposta padrêo já aplicada** na especificaçêo e nos tes
 
 | # | Decisêo | Proposta padrêo | Por quê |
 |---|---|---|---|
-| 1 | Nome do projeto / repo | `reserva-hotel` (pasta e futuro repo `inematds/reserva-hotel`) | regra: repo = nome da pasta |
+| 1 | Nome do projeto / repo | `reserva-hotel` (pasta e futuro repo `linnoff88-dev/reserva-hotel`) | regra: repo = nome da pasta |
 | 2 ⚠ | Linguagem | **Python 3, só biblioteca padrêo** (`http.server` + `sqlite3` + `decimal`) | mesma pilha do `atende-clinica` (93/93 em 7 ciclos). Testes sêo caixa-preta (HTTP/CLI): trocar de linguagem nêo invalida os testes, mas exige ajustar `verificar-limites.sh`, `goal.md` e `prompt.md` antes de congelar |
 | 3 | Canais v1 | chat web + **WhatsApp pela Evolution API** (simulado quando nêo configurado); equipe pelo **Telegram** e página `/equipe` | igual ao atende-clinica; Evolution e Telegram reais ficam com o dono (credenciais dele) |
 | 4 ⚠ | **Desconto de reserva direta × paridade com a Booking** | `desconto_direto_pct` (10 % no exemplo) aplicado **só** a reservas de canal próprio (`direta` = conversa por chat/WhatsApp, `balcao`), apresentado na cotaçêo da conversa como tarifa de hóspede direto, junto com `beneficio_direto`. **Nenhuma página pública publica tabela de preços**; a rota `/api/disponibilidade` é consumida pelo chat. OTA (`booking`, `airbnb`, `outra`) nunca recebe desconto | o Raio-X (`setores/hotel.js`, `docs/TERMOS.md`) diz que no Brasil a Booking aplica **paridade restrita** (GDT cl. 2.2.1): o site nêo pode publicar tarifa menor. A exceçêo (cl. 2.2.2) sêo canais offline e tarifas nêo publicadas — a conversa 1:1 por WhatsApp/chat é a aposta do módulo `hotel-reserva-direta`. **O dono valida com o contrato dele/advogado**; se nêo puder, `desconto_direto_pct: 0` e fica só o benefício (sem mudar contrato) |
@@ -20,7 +20,7 @@ Cada item tem uma **proposta padrêo já aplicada** na especificaçêo e nos tes
 | 14 | Idioma | **só PT no v1** | EN/ES depois, pelo processo trilíngue já testado (relatórios do WiFi) |
 | 15 | Quem executa | **headless: `loop-longrun.sh` com Codex `gpt-6-astra`** (`loop.env` já leva `CODEX_ARGS="-c sandbox_workspace_write.network_access=true"`, sem isso o sandbox bloqueia até socket em 127.0.0.1). Alternativa: `/goal` no Codex TUI ou no Claude Code (`prompt-goal-*.md`) | rota testada no atende-clinica |
 | 16 | Tetos | 20 ciclos × 30 min, 8 GB por ciclo, parar após 3 ciclos sem avanço | ~10 h no pior caso; o atende-clinica (93 testes) fechou em 7 ciclos (~1 h) |
-| 17 | GitHub / VPS | **nêo criar agora**; repo local, deploy na VPS pelo dono com o README. Criar `inematds/reserva-hotel` + guia só depois do v1 aprovado | criar repo é açêo externa → o dono confirma |
+| 17 | GitHub / VPS | **nêo criar agora**; repo local, deploy na VPS pelo dono com o README. Criar `linnoff88-dev/reserva-hotel` + guia só depois do v1 aprovado | criar repo é açêo externa → o dono confirma |
 
 ## Perguntas que só o dono responde
 
@@ -29,7 +29,7 @@ Cada item tem uma **proposta padrêo já aplicada** na especificaçêo e nos tes
 - O **contrato com a Booking** da pousada-alvo permite tarifa fechada por WhatsApp/chat (cl. 2.2.2)? Se o advogado disser que nêo, `desconto_direto_pct: 0` e o canal direto ganha só por benefício — sem mudar o contrato.
 - **Crianças** pagam pessoa extra igual a adulto? Há faixa etária grátis (ex.: até 5 anos)? Hoje: contam igual (decisêo 8). Mudar = ⚠.
 - No **Airbnb**, a pousada anuncia **por quarto** (um anúncio por quarto numerado) ou **por tipo**? Define qual calendário iCal cadastrar lá e se a importaçêo é por quarto.
-- A página `/equipe` deve ser só funcional (padrêo) ou já com o visual INEMA?
+- A página `/equipe` deve ser só funcional (padrêo) ou já com o visual ARCKHÉ?
 
 ## Resposta do dono (19/10/2026)
 

@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reserva Hotel — sistema de reservas para pousada e hotel, iCal e equipe no Telegram</title>
 <meta name="description" content="Sistema aberto de reservas para pousada ou hotel pequeno, já implementado (v0.9.0, 98/98 testes, verificaçêo independente aprovada): disponibilidade por noite, tarifas por temporada, reserva direta no chat e no WhatsApp, iCal para Booking e Airbnb e equipe no Telegram. Python e SQLite, Docker para a VPS.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-reserva-hotel/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-reserva-hotel/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-reserva-hotel/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -82,7 +83,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -117,7 +118,7 @@
     <a class="sec" href="#roadmap">Roadmap</a>
     <span class="lang"><a class="on" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/reserva-hotel" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-reserva-hotel" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -130,10 +131,10 @@
       <p class="lead">Sistema de reservas de uma pousada ou hotel pequeno, já implementado: disponibilidade por noite sem overbooking, tarifas por temporada, reserva direta no chat e no WhatsApp, calendário iCal para a Booking e o Airbnb e a equipe no Telegram. <strong>Versêo 0.9.0, 98 de 98 testes passando e verificaçêo independente aprovada (Docker incluído). Você clona, configura a sua pousada e roda.</strong></p>
       <div class="cta">
         <a class="btn" href="#guia">Começar o guia</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/reserva-hotel" target="_blank" rel="noopener">Ver no GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-reserva-hotel" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
     </div>
-    <figure><img src="assets/banner.jpg" alt="Banner do Reserva Hotel: disponibilidade por noite, reserva direta, iCal para Booking e Airbnb e equipe no Telegram"></figure>
+    <figure><img src="../capa/capa.png" alt="Banner do Reserva Hotel: disponibilidade por noite, reserva direta, iCal para Booking e Airbnb e equipe no Telegram"></figure>
   </div>
 </header>
 
@@ -141,19 +142,19 @@
   <span class="chip">Vídeo</span>
   <h2>Entenda em vídeo</h2>
   <p class="sub">O projeto explicado em poucos minutos.</p>
-  <div style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;border:1px solid var(--line,#272730)"><iframe src="https://www.youtube.com/embed/HqaWLOahAag" title="Entenda em vídeo" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe></div>
+  <div style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;border:1px solid var(--line,#26263a)"><iframe src="https://www.youtube.com/embed/HqaWLOahAag" title="Entenda em vídeo" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe></div>
 </div></section>
 
 
 <section id="oque"><div class="wrap">
   <span class="chip">O que é</span>
   <h2>Um sistema pronto, construído do contrato aos 98 testes verdes</h2>
-  <p class="sub">O aplicativo está no repositório e funciona: <code>./reserva serve</code> sobe o chat do hóspede e a página da equipe. Ele foi construído a partir de um contrato, de uma bateria de testes e de travas que impediam o agente de trapacear, com o Claude Code e o Codex rodando pela assinatura. O irmêo <a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">Atende Clínica</a> foi feito do mesmo jeito e fechou 93 de 93 testes.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/banner-grade.jpg" alt="Disponibilidade por noite, tarifas por temporada, reserva direta, iCal para Booking e Airbnb, ciclo da estadia, equipe no Telegram, LGPD e Raio-X" loading="lazy" style="width:100%;display:block"></figure>
+  <p class="sub">O aplicativo está no repositório e funciona: <code>./reserva serve</code> sobe o chat do hóspede e a página da equipe. Ele foi construído a partir de um contrato, de uma bateria de testes e de travas que impediam o agente de trapacear, com o Claude Code e o Codex rodando pela assinatura. O irmêo <a href="https://linnoff88-dev.github.io/arckhe-reserva-hotel/guia/" target="_blank" rel="noopener">Atende Clínica</a> foi feito do mesmo jeito e fechou 93 de 93 testes.</p>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/../capa/capa.png" alt="Disponibilidade por noite, tarifas por temporada, reserva direta, iCal para Booking e Airbnb, ciclo da estadia, equipe no Telegram, LGPD e Raio-X" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🏨 O sistema</h3><p>Tipos de quarto e quartos numerados, disponibilidade por noite (check-in inclusivo, check-out exclusivo) sem overbooking, estadia mínima, fechamentos e bloqueios. Tarifas por temporada com pacote de baixa (por exemplo, 3 noites pagam 2) e desconto de reserva direta. Python 3 só com biblioteca padrêo e SQLite, para uma pousada por instalaçêo.</p></div>
     <div class="card"><h3>📦 Como foi feito</h3><p>Especificaçêo de 20 seções, 98 testes caixa-preta, 17 decisões propostas e aceitas, mapa para o Raio-X, prompts para <code>/goal</code> e para o loop headless, e as travas que congelaram o contrato. Um validador adversarial corrigiu 13 problemas do plano antes da execuçêo. Tudo isso continua no repositório, se você quiser refazer ou adaptar.</p></div>
-    <div class="card"><h3>📈 As regras do Raio-X de Margem</h3><p>O hóspede que reserva direto nêo paga comissêo de OTA, e a baixa temporada ganha preço e pacote próprios. O sistema devolve <code>receita_ota</code>, <code>retorno_atual_pct</code>, <code>ocupacao_baixa_pct</code> e outros números para o painel do <a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">Raio-X de Margem</a>, que é a fonte das regras de negócio.</p></div>
+    <div class="card"><h3>📈 As regras do Raio-X de Margem</h3><p>O hóspede que reserva direto nêo paga comissêo de OTA, e a baixa temporada ganha preço e pacote próprios. O sistema devolve <code>receita_ota</code>, <code>retorno_atual_pct</code>, <code>ocupacao_baixa_pct</code> e outros números para o painel do <a href="https://linnoff88-dev.github.io/arckhe-reserva-hotel/guia/" target="_blank" rel="noopener">Raio-X de Margem</a>, que é a fonte das regras de negócio.</p></div>
   </div>
 </div></section>
 
@@ -204,7 +205,7 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Clone o repositório e confira os testes</h3>
     <p>O <code>./reserva</code> já está no repositório. A suíte de aceitaçêo deve passar inteira.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/reserva-hotel</span> && <span class="k">cd</span> reserva-hotel
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-reserva-hotel</span> && <span class="k">cd</span> reserva-hotel
 <span class="k">./reserva</span> --help                               <span class="c"># serve, backup, restaurar, raiox</span>
 <span class="k">python3</span> -m pytest -q tests/ | tail -1          <span class="c"># 98 passed</span></pre>
   </div></div>
@@ -280,7 +281,7 @@ test_lgpd_raiox.py             4</pre></div>
     <div class="card"><h3>Validado por um agente adversarial</h3><p>Um validador que nêo viu o planejamento conferiu teste contra especificaçêo, refez 70 contas e tentou burlar as travas. Achou e corrigiu 13 problemas, 3 deles travariam a execuçêo. O relato completo está em <code>docs/VALIDACAO.md</code>.</p></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h3>As regras de negócio vêm do Raio-X</h3><p>Reserva direta contra comissêo de OTA, baixa temporada com pacote e hóspede que volta: <code>docs/MAPA-RAIO-X.md</code> liga cada vazamento do pacote <code>hotel</code> a uma peça da v1 ou ao motivo de ficar fora. Detalhes no <a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">guia do Raio-X de Margem</a>.</p></div>
+    <div class="card"><h3>As regras de negócio vêm do Raio-X</h3><p>Reserva direta contra comissêo de OTA, baixa temporada com pacote e hóspede que volta: <code>docs/MAPA-RAIO-X.md</code> liga cada vazamento do pacote <code>hotel</code> a uma peça da v1 ou ao motivo de ficar fora. Detalhes no <a href="https://linnoff88-dev.github.io/arckhe-reserva-hotel/guia/" target="_blank" rel="noopener">guia do Raio-X de Margem</a>.</p></div>
     <div class="card"><h3>Regras brasileiras embutidas</h3><p>A LGPD (lembrete como execuçêo do contrato, pós-estadia só com consentimento, exportar e anonimizar) e o cuidado com a paridade de preços do contrato da Booking no Brasil: nenhuma página pública publica preço, e o desconto direto só aparece na conversa 1:1. O dono da pousada valida esse ponto.</p></div>
   </div>
 </div></section>
@@ -288,7 +289,7 @@ test_lgpd_raiox.py             4</pre></div>
 <section id="roadmap"><div class="wrap">
   <span class="chip">Roadmap</span>
   <h2>Onde está e para onde vai</h2>
-  <p class="sub">O plano foi validado e a implementaçêo está feita: v0.9.0, 98 de 98 testes e verificaçêo independente aprovada, pelo método <a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">execucao-longa</a>. O <a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">Atende Clínica</a> seguiu o mesmo caminho e fechou 93 de 93. O próximo passo depende do dono da pousada.</p>
+  <p class="sub">O plano foi validado e a implementaçêo está feita: v0.9.0, 98 de 98 testes e verificaçêo independente aprovada, pelo método <a href="https://linnoff88-dev.github.io/arckhe-reserva-hotel/guia/" target="_blank" rel="noopener">execucao-longa</a>. O <a href="https://linnoff88-dev.github.io/arckhe-reserva-hotel/guia/" target="_blank" rel="noopener">Atende Clínica</a> seguiu o mesmo caminho e fechou 93 de 93. O próximo passo depende do dono da pousada.</p>
   <div class="phase"><div class="tag">Plano ✅</div><div class="d"><strong>Especificaçêo, testes e travas validados</strong><span>Contrato de 20 seções, 98 testes de aceitaçêo, decisões propostas, mapa para o Raio-X e validaçêo adversarial concluída em 05/10/2026.</span></div></div>
   <div class="phase"><div class="tag">Implementaçêo ✅</div><div class="d"><strong>Sistema construído e verificado</strong><span>Concluída em 19/10/2026: v0.9.0, <code>98 passed</code>, <code>LIMITES OK</code> e <code>INDEPENDENTE OK</code> (pousada nunca vista, <code>docker build</code> e healthcheck reais).</span></div></div>
   <div class="phase"><div class="tag">Piloto</div><div class="d"><strong>Numa pousada real, com o dono</strong><span>Depende de você: credenciais reais da Evolution (WhatsApp) e do Telegram, deploy na sua VPS, tipos, quartos, temporadas e FAQ verdadeiros, operaçêo de <code>/</code> e <code>/equipe</code> pela equipe, iCal cadastrado na Booking e no Airbnb e acompanhamento de reserva direta, ocupaçêo na baixa e retorno no Painel de Recuperaçêo do Raio-X.</span></div></div>
@@ -299,7 +300,7 @@ test_lgpd_raiox.py             4</pre></div>
   <div class="wrap">
     <div class="pill">Python 3 · biblioteca padrêo</div><div class="pill">SQLite</div><div class="pill">Docker</div><div class="pill">Evolution API</div><div class="pill">Telegram</div><div class="pill">iCal</div>
     <p style="margin-top:18px">Reserva Hotel · sistema aberto v0.9.0 ·
-      <a href="https://github.com/linnoff88-dev/reserva-hotel">linnoff88-dev/reserva-hotel</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-reserva-hotel">linnoff88-dev/reserva-hotel</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>

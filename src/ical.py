@@ -119,7 +119,7 @@ def export_calendar(store, db, parts):
     if first is not None:
         spans.append((first, end.isoformat()))
     stamp = datetime.fromisoformat(agora()).strftime('%Y%m%dT%H%M%SZ')
-    lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//reserva-hotel//PT']
+    lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//arckhe-reserva-hotel//PT']
     for first, last in spans:
         first, last = first.replace('-', ''), last.replace('-', '')
         lines.extend(['BEGIN:VEVENT', f'UID:{ident}-{first}@reserva-hotel', f'DTSTAMP:{stamp}',
